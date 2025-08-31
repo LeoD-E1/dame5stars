@@ -1,0 +1,168 @@
+---
+import { Star, Shield, BarChart3, Zap } from 'lucide-astro';
+import Card from '../ui/card/Card.astro';
+import Badge from '../ui/Badge.astro';
+---
+
+<section class="py-20 px-4">
+  <div class="container mx-auto">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl font-bold mb-4">Nuestra Solución Inteligente</h2>
+      <p class="text-xl text-muted-foreground max-w-2xl mx-auto">
+        Aumenta automáticamente las reseñas positivas mientras proteges tu
+        reputación
+      </p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+      <Card class="p-6 text-center hover:shadow-elegant transition-smooth">
+        <div
+          class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4"
+        >
+          <Star class="w-6 h-6 text-primary" />
+        </div>
+        <h3 class="font-bold mb-2">Más Reseñas de Google</h3>
+        <p class="text-sm text-muted-foreground">
+          Recordatorios automáticos por WhatsApp para clientes 4-5★
+        </p>
+      </Card>
+
+      <Card class="p-6 text-center hover:shadow-elegant transition-smooth">
+        <div
+          class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4"
+        >
+          <Shield class="w-6 h-6 text-primary" />
+        </div>
+        <h3 class="font-bold mb-2">Protección de Reseñas</h3>
+        <p class="text-sm text-muted-foreground">
+          Mantén el feedback de 1-3★ privado para resolución
+        </p>
+      </Card>
+
+      <Card class="p-6 text-center hover:shadow-elegant transition-smooth">
+        <div
+          class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4"
+        >
+          <BarChart3 class="w-6 h-6 text-primary" />
+        </div>
+        <h3 class="font-bold mb-2">Insights Útiles</h3>
+        <p class="text-sm text-muted-foreground">
+          Panel con calificaciones, tendencias y alertas
+        </p>
+      </Card>
+
+      <Card class="p-6 text-center hover:shadow-elegant transition-smooth">
+        <div
+          class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4"
+        >
+          <Zap class="w-6 h-6 text-primary" />
+        </div>
+        <h3 class="font-bold mb-2">Sin Capacitación</h3>
+        <p class="text-sm text-muted-foreground">
+          Funciona con códigos QR - no requiere entrenar al personal
+        </p>
+      </Card>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+      <div>
+        <Badge variant="secondary" class="mb-4">Para Restaurantes</Badge>
+        <h3 class="text-3xl font-bold mb-6">Mejora tu Presencia en Google</h3>
+        <div class="space-y-4">
+          <div class="flex items-start gap-4">
+            <div
+              class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+            >
+              <Star class="w-4 h-4 text-primary" />
+            </div>
+            <div>
+              <h4 class="font-semibold mb-1">Más Reseñas Positivas</h4>
+              <p class="text-muted-foreground">
+                Los clientes felices (4-5★) reciben mensajes automáticos por
+                WhatsApp para reseñar en Google
+              </p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div
+              class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+            >
+              <Shield class="w-4 h-4 text-primary" />
+            </div>
+            <div>
+              <h4 class="font-semibold mb-1">
+                Protección contra Reseñas Negativas
+              </h4>
+              <p class="text-muted-foreground">
+                Los clientes insatisfechos (1-3★) dan feedback privado que
+                puedes resolver
+              </p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div
+              class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+            >
+              <BarChart3 class="w-4 h-4 text-primary" />
+            </div>
+            <div>
+              <h4 class="font-semibold mb-1">Inteligencia de Negocio</h4>
+              <p class="text-muted-foreground">
+                Rastrea tendencias de satisfacción, temas comunes de feedback y
+                oportunidades de mejora
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <Badge variant="secondary" class="mb-4">Para Clientes</Badge>
+        <h3 class="text-3xl font-bold mb-6">
+          Mejores Decisiones Gastronómicas
+        </h3>
+        <div class="space-y-4">
+          <div class="flex items-start gap-4">
+            <div
+              class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+            >
+              <Star class="w-4 h-4 text-primary" />
+            </div>
+            <div>
+              <h4 class="font-semibold mb-1">Reseñas Más Confiables</h4>
+              <p class="text-muted-foreground">
+                Encuentra reseñas más recientes y auténticas en Google Maps
+              </p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div
+              class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+            >
+              <Zap class="w-4 h-4 text-primary" />
+            </div>
+            <div>
+              <h4 class="font-semibold mb-1">Feedback Fácil</h4>
+              <p class="text-muted-foreground">
+                Calificación de un clic por WhatsApp - sin apps que descargar
+              </p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div
+              class="w-8 h-8 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 mt-1"
+            >
+              <Shield class="w-4 h-4 text-primary" />
+            </div>
+            <div>
+              <h4 class="font-semibold mb-1">Mejor Servicio</h4>
+              <p class="text-muted-foreground">
+                Los restaurantes mejoran más rápido con feedback directo
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

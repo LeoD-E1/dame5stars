@@ -1,0 +1,101 @@
+---
+// Badge.astro
+import { cva, type VariantProps } from 'class-variance-authority';
+import { cn } from '../../lib/utils';
+
+// Define badge variants using class-variance-authority
+const badgeVariants = cva(
+  'inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
+  {
+    variants: {
+      variant: {
+        default:
+          'border-transparent bg-primary text-primary-foreground hover:bg-primary/80',
+        secondary:
+          'border-transparent bg-secondary text-secondary-foreground hover:bg-secondary/80',
+        destructive:
+          'border-transparent bg-destructive text-destructive-foreground hover:bg-destructive/80',
+        outline: 'text-foreground',
+      },
+    },
+    defaultVariants: {
+      variant: 'default',
+    },
+  }
+);
+
+// Define TypeScript interface for props
+interface Props
+  extends astroHTML.JSX.HTMLAttributes,
+    VariantProps<typeof badgeVariants> {
+  class?: string;
+  as?: keyof HTMLElementTagNameMap;
+}
+
+// Extract props with defaults
+const {
+  variant = 'default',
+  class: className = '',
+  as: Element = 'div',
+  ...props
+} = Astro.props as Props;
+
+// Generate the final className
+const finalClassName = cn(badgeVariants({ variant }), className);
+---
+
+<!-- Render appropriate element based on 'as' prop -->{
+  Element === 'div' && (
+    <div class={finalClassName} {...props}>
+      <slot />
+    </div>
+  )
+}
+
+{
+  Element === 'span' && (
+    <span class={finalClassName} {...props}>
+      <slot />
+    </span>
+  )
+}
+
+{
+  Element === 'a' && (
+    <a class={finalClassName} {...props}>
+      <slot />
+    </a>
+  )
+}
+
+<!-- Default fallback to div if element type not supported -->
+{
+  !['div', 'span', 'a'].includes(Element) && (
+    <div class={finalClassName} {...props}>
+      <slot />
+    </div>
+  )
+}
+
+<!-- 
+USAGE EXAMPLES:
+
+1. Basic badges:
+<Badge>Default</Badge>
+<Badge variant="secondary">Secondary</Badge>
+<Badge variant="destructive">Error</Badge>
+<Badge variant="outline">Outline</Badge>
+
+2. As different elements:
+<Badge as="span">Inline badge</Badge>
+<Badge as="a" href="/category/tech">Tech</Badge>
+
+3. With custom classes:
+<Badge class="text-sm px-3 py-1" variant="secondary">Large Badge</Badge>
+
+4. With icons (using Lucide):
+<Badge variant="outline">
+  <Star size={12} class="mr-1" />
+  Featured
+</Badge>
+-->

@@ -1,0 +1,59 @@
+---
+import Button from '../ui/button.astro';
+import { Star, TrendingUp, Shield } from 'lucide-astro';
+import Card from '../ui/card/Card.astro';
+import { SERVICE_NAME } from '../../lib/constants';
+const heroImage =
+  'https://cdn.dribbble.com/userupload/41556058/file/original-039295efd083a078625526e331594308.jpg?resize=1600x1200&vertical=center';
+---
+
+<section class="pt-32 pb-20 px-4">
+  <div class="container mx-auto text-center">
+    <div class="max-w-4xl mx-auto">
+      <h1
+        class="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-primary via-primary-glow to-primary bg-clip-text text-transparent"
+      >
+        Convierte Cada Cliente Feliz en una Reseña de Google
+      </h1>
+      <p class="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+        Aumenta automáticamente la calificación de Google de tu restaurante
+        mientras te proteges de reseñas negativas. Consigue más reservas con
+        nuestro sistema inteligente de reseñas por WhatsApp.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+        <Button size="lg" class="text-lg px-8"> Prueba Gratis </Button>
+        <Button size="lg" variant="outline" class="text-lg px-8">
+          Ver Demo
+        </Button>
+      </div>
+
+      <div
+        class="flex flex-wrap justify-center gap-8 mb-12 text-sm text-muted-foreground"
+      >
+        <div class="flex items-center gap-2">
+          <Star class="w-4 h-4 fill-primary text-primary" />
+          <span>4.9/5 Calificación de Clientes</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <TrendingUp class="w-4 h-4 text-primary" />
+          <span>200% Aumento en Reseñas</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <Shield class="w-4 h-4 text-primary" />
+          <span>Protección contra Reseñas Negativas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto">
+      <Card class="p-4 bg-gradient-to-br from-card to-muted/50 shadow-elegant">
+        <img
+          src={heroImage}
+          alt=`Panel de ${SERVICE_NAME} mostrando analíticas del restaurante y gestión de reseñas`
+          class="w-full rounded-lg shadow-lg"
+        />
+      </Card>
+    </div>
+  </div>
+</section>

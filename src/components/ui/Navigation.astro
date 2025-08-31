@@ -1,0 +1,42 @@
+---
+import { SERVICE_NAME } from '../../lib/constants';
+import Button from './button.astro';
+---
+
+<nav
+  class="fixed top-0 w-full bg-background/80 backdrop-blur-md border-b border-border z-50"
+>
+  <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+    <div class="flex items-center space-x-2">
+      <div
+        class="w-8 h-8 bg-gradient-to-r from-primary to-primary-glow rounded-full"
+      >
+      </div>
+      <span class="font-bold text-xl">{SERVICE_NAME}</span>
+    </div>
+
+    <div class="hidden md:flex items-center space-x-8">
+      <a
+        href="#features"
+        class="text-muted-foreground hover:text-foreground transition-smooth"
+        >Características</a
+      >
+      <a
+        href="#how-it-works"
+        class="text-muted-foreground hover:text-foreground transition-smooth"
+        >Cómo funciona</a
+      >
+      <a
+        href="#pricing"
+        class="text-muted-foreground hover:text-foreground transition-smooth"
+        >Precios</a
+      >
+    </div>
+
+    <div class="flex items-center space-x-4">
+      <Button variant="ghost" as="a" href="/login">Iniciar Sesión</Button>
+      <Button as="a" href="/start">Empezar</Button>
+    </div>
+  </div>
+</nav>
+);

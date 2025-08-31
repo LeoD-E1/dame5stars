@@ -1,0 +1,94 @@
+---
+// CardTitle.astro
+import { cn } from "../../../lib/utils"
+
+interface Props extends astroHTML.JSX.HTMLAttributes {
+  class?: string;
+  as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6";
+}
+
+const { 
+  class: className = "", 
+  as: Element = "h3",
+  ...props 
+} = Astro.props as Props;
+---
+
+{Element === "h1" && (
+  <h1 
+    class={cn(
+      "text-2xl font-semibold leading-none tracking-tight",
+      className
+    )}
+    {...props}
+  >
+    <slot />
+  </h1>
+)}
+
+{Element === "h2" && (
+  <h2 
+    class={cn(
+      "text-2xl font-semibold leading-none tracking-tight",
+      className
+    )}
+    {...props}
+  >
+    <slot />
+  </h2>
+)}
+
+{Element === "h3" && (
+  <h3 
+    class={cn(
+      "text-2xl font-semibold leading-none tracking-tight",
+      className
+    )}
+    {...props}
+  >
+    <slot />
+  </h3>
+)}
+
+{Element === "h4" && (
+  <h4 
+    class={cn(
+      "text-2xl font-semibold leading-none tracking-tight",
+      className
+    )}
+    {...props}
+  >
+    <slot />
+  </h4>
+)}
+
+{Element === "h5" && (
+  <h5 
+    class={cn(
+      "text-2xl font-semibold leading-none tracking-tight",
+      className
+    )}
+    {...props}
+  >
+    <slot />
+  </h5>
+)}
+
+{Element === "h6" && (
+  <h6 
+    class={cn(
+      "text-2xl font-semibold leading-none tracking-tight",
+      className
+    )}
+    {...props}
+  >
+    <slot />
+  </h6>
+)}
+
+<!-- 
+USAGE:
+<CardTitle>Default h3 title</CardTitle>
+<CardTitle as="h1">Main page title</CardTitle>
+<CardTitle as="h2" class="text-xl">Smaller title</CardTitle>
+-->

@@ -1,0 +1,129 @@
+---
+// Button.astro - Advanced version with better dynamic element handling
+import { cva, type VariantProps } from "class-variance-authority"
+import { cn } from "../../lib/utils"
+
+const buttonVariants = cva(
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        destructive:
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+        outline:
+          "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+        secondary:
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        ghost: "hover:bg-accent hover:text-accent-foreground",
+        link: "text-primary underline-offset-4 hover:underline",
+      },
+      size: {
+        default: "h-10 px-4 py-2",
+        sm: "h-9 rounded-md px-3",
+        lg: "h-11 rounded-md px-8",
+        icon: "h-10 w-10",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
+)
+
+interface Props extends VariantProps<typeof buttonVariants> {
+  class?: string;
+  as?: "button" | "a" | "div" | "span";
+  href?: string;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  [key: string]: any;
+}
+
+const { 
+  variant = "default", 
+  size = "default", 
+  class: className = "", 
+  as: Element = "button",
+  href,
+  type = "button",
+  disabled = false,
+  ...restProps 
+} = Astro.props as Props;
+
+// Auto-determine element type based on href
+const elementType = href ? "a" : Element;
+const finalClassName = cn(buttonVariants({ variant, size, className }));
+
+// Prepare props based on element type
+const elementProps = {
+  class: finalClassName,
+  ...(elementType === "button" && { type, disabled }),
+  ...(elementType === "a" && href && { href }),
+  ...restProps
+};
+---
+
+<!-- Render the appropriate element -->
+{elementType === "button" && (
+  <button {...elementProps}>
+    <slot />
+  </button>
+)}
+
+{elementType === "a" && (
+  <a {...elementProps}>
+    <slot />
+  </a>
+)}
+
+{elementType === "div" && (
+  <div {...elementProps}>
+    <slot />
+  </div>
+)}
+
+{elementType === "span" && (
+  <span {...elementProps}>
+    <slot />
+  </span>
+)}
+
+<!-- 
+USAGE EXAMPLES:
+
+1. Basic button:
+<Button>Click me</Button>
+
+2. Different variants:
+<Button variant="destructive">Delete</Button>
+<Button variant="outline">Cancel</Button>
+<Button variant="ghost">Ghost Button</Button>
+
+3. Different sizes:
+<Button size="sm">Small</Button>
+<Button size="lg">Large</Button>
+<Button size="icon">🔥</Button>
+
+4. As link (auto-detects from href):
+<Button href="/dashboard">Go to Dashboard</Button>
+
+5. Explicit element type:
+<Button as="div" variant="outline">Div Button</Button>
+
+6. With custom classes:
+<Button class="w-full" variant="secondary">Full Width</Button>
+
+7. With TypeScript in another .astro file:
+---
+import Button from "./Button.astro";
+---
+<Button 
+  variant="destructive" 
+  size="lg" 
+  disabled={true}
+>
+  Cannot Delete
+</Button>
+-->

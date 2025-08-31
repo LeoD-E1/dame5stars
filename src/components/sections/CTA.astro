@@ -1,0 +1,51 @@
+---
+import { SERVICE_NAME } from '../../lib/constants';
+import Button from '../ui/button.astro';
+import Card from '../ui/card/Card.astro';
+import { ArrowRight, CheckCircle } from 'lucide-astro';
+---
+
+<section class="py-20 px-4">
+  <div class="container mx-auto">
+    <Card
+      class="bg-gradient-to-br from-primary via-primary to-primary-glow text-primary-foreground p-12 text-center max-w-4xl mx-auto"
+    >
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">
+        ¿Listo para Aumentar tus Reseñas?
+      </h2>
+      <p class="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+        Únete a más de 500 restaurantes que ya usan <b>{SERVICE_NAME}</b> para aumentar
+        su calificación de Google y conseguir más clientes.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+        <Button size="lg" variant="secondary" class="text-lg px-8" as="button">
+          Prueba Gratis 30 Días
+          <ArrowRight class="w-5 h-5 ml-2" />
+        </Button>
+        <Button
+          size="lg"
+          variant="outline"
+          class="text-lg px-8 bg-transparent border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary"
+        >
+          Agendar Demo
+        </Button>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6 text-sm opacity-90">
+        <div class="flex items-center gap-2">
+          <CheckCircle class="w-4 h-4" />
+          <span>Sin costos de configuración</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <CheckCircle class="w-4 h-4" />
+          <span>Cancela en cualquier momento</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <CheckCircle class="w-4 h-4" />
+          <span>Resultados en 7 días</span>
+        </div>
+      </div>
+    </Card>
+  </div>
+</section>

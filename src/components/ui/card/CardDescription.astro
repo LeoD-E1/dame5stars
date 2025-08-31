@@ -1,0 +1,17 @@
+---
+// CardDescription.astro
+import { cn } from "../../../lib/utils"
+
+interface Props extends astroHTML.JSX.HTMLAttributes {
+  class?: string;
+}
+
+const { class: className = "", ...props } = Astro.props as Props;
+---
+
+<p 
+  class={cn("text-sm text-muted-foreground", className)}
+  {...props}
+>
+  <slot />
+</p>
