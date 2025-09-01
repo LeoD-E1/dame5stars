@@ -1,5 +1,6 @@
 ---
 import { SERVICE_NAME } from '../../lib/constants';
+const currentYear = new Date().getFullYear();
 ---
 
 <footer class="bg-muted/50 py-12 px-4 border-t border-border">
@@ -99,7 +100,7 @@ import { SERVICE_NAME } from '../../lib/constants';
     <div
       class="border-t border-border mt-8 pt-8 text-center text-sm text-muted-foreground"
     >
-      <p>&copy; 2024 {SERVICE_NAME}. Todos los derechos reservados.</p>
+      <p>&copy; {currentYear} {SERVICE_NAME}. Todos los derechos reservados.</p>
     </div>
   </div>
 </footer>
